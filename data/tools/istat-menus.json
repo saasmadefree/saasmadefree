@@ -1,0 +1,42 @@
+{
+  "slug": "istat-menus",
+  "name": "iStat Menus",
+  "domains": [
+    "bjango.com"
+  ],
+  "category": "productivity-utilities",
+  "subcategory": "macOS automation and desktop utilities",
+  "pricing": {
+    "amount": 11.99,
+    "currency": "USD",
+    "plan": "Single license",
+    "basis": "one-time",
+    "source": "https://bjango.com/mac/istatmenus/",
+    "checkedOn": "2026-11-25",
+    "confidence": "high"
+  },
+  "verdict": "yes",
+  "verdictConfidence": "high",
+  "moatType": "design polish and maintenance",
+  "diyTimeEstimate": "one-sitting",
+  "requirements": [
+    "none"
+  ],
+  "alternatives": [
+    {
+      "project": "stats",
+      "fit": "full"
+    }
+  ],
+  "relatedSlugs": [
+    "cleanmymac",
+    "setapp",
+    "raycast-pro"
+  ],
+  "markets": [
+    "en",
+    "fr"
+  ],
+  "pagePriority": 5,
+  "verifiedOneShot": false
+}

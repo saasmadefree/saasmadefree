@@ -1,0 +1,17 @@
+{
+  "tagline": "Moniteur gratuit pour la barre des menus de macOS : processeur, GPU, mémoire, disques, réseau, batterie.",
+  "description": "Stats est une application macOS qui affiche les mesures du système dans la barre des menus. Chaque module (processeur, GPU, mémoire, disque, réseau, batterie, capteurs, appareils Bluetooth, horloge) a son élément dans la barre et son propre menu déroulant, et chacun s’active séparément dans les réglages. Le README donne trois façons de l’installer : un DMG depuis les versions publiées sur GitHub, brew install stats, ou un script pour un Mac joint en SSH, qui active aussi un module Remote envoyant les mesures vers un compte System Stats. Il tourne sur macOS 12 (Monterey) et plus récent ; les versions bêta de macOS ne sont pas prises en charge. Le code est en Swift, sous licence MIT : on peut en faire un fork et le recompiler avec Xcode. Le README indique que le contrôle des ventilateurs n’est plus maintenu, et il n’y a pas de module météo. Depuis macOS 26, il faut autoriser l’application dans Réglages Système, Barre des menus, pour que ses éléments apparaissent.",
+  "strengths": [
+    "Un élément de barre des menus par module, chacun activable séparément",
+    "Couvre le processeur, le GPU, la mémoire, les disques, le réseau, la batterie, les capteurs, les appareils Bluetooth et une horloge à plusieurs fuseaux",
+    "S’installe avec une commande Homebrew ou un DMG, sans compte",
+    "Code Swift sous licence MIT qui se compile avec Xcode : les menus peuvent être redessinés dans un fork"
+  ],
+  "limits": [
+    "Pas de module météo",
+    "Le contrôle des ventilateurs est indiqué comme non maintenu dans le README",
+    "Demande macOS 12 ou plus récent, et les versions bêta de macOS ne sont pas prises en charge",
+    "Les widgets de bureau n’affichent rien tant que l’option « macOS widgets » n’est pas activée dans les réglages"
+  ],
+  "bestFor": "Quelqu’un qui veut le processeur, la mémoire, le réseau et la batterie dans la barre des menus de son Mac, gratuitement, et qui se passe de la météo."
+}

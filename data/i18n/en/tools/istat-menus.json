@@ -1,0 +1,45 @@
+{
+  "tagline": "Fork the free Stats app and have an agent redraw its menus the way you like them.",
+  "verdictSummary": "iStat Menus is a menu bar system monitor sold as a one-time licence. The readings it shows (CPU, GPU, memory, disks, network, battery, sensors) are also collected by Stats, an MIT-licensed Swift app, so the hard part already exists and is free. What iStat Menus does better is presentation: dense cards, rings, long history. That part is one evening of work for a coding agent: fork Stats, keep its readers, redraw every dropdown. We did it on 23 November 2026: 8 commits, 25 files, 7,865 lines added, all eight popups redrawn, plus side panels with 1 hour to 30 days of history. What doesn't come along: weather, signed updates, and anyone but you maintaining it.",
+  "coreLoopDIY": "Show live CPU, GPU, memory, network, disk, battery and clock readings in the menu bar, each item with its own dropdown of cards, rings, charts and process lists, and a side panel with history when the mouse is over a card.",
+  "whatYouLose": [
+    "the weather module",
+    "signed, notarized builds that update themselves: the fork is signed on your Mac and its updater is off",
+    "desktop widgets, which did not load with a local signature in our build",
+    "menus already tested on every Mac model: ours ran on one Apple Silicon Mac with macOS 27",
+    "someone else merging fixes when macOS changes: you rebase on Stats yourself"
+  ],
+  "whyPeopleStillPay": "US$11.99, once, buys menus that are already designed, signed, updated and tested on every Mac. A fork costs an evening, then a little upkeep each time Stats or macOS moves. Someone who doesn't keep a coding agent open all day is right to pay.",
+  "notes": "Measured on the Mac where the fork was built: with six modules on, the fork used 42 minutes of CPU time in 33 hours. The iStat Menus daemon on the same Mac had used 22 hours in 16 days. Different days and different modules, so treat it as an order of magnitude.",
+  "prompt": "Fork Stats, the open-source macOS menu bar monitor (github.com/exelban/stats, MIT licence, Swift), and redraw every dropdown menu as dense cards, the way paid monitors such as iStat Menus lay them out. Keep all of Stats' data readers: only the popups change. Copy no code, icon or image from another app. I describe the layout in my own words or give you my own screenshots, and you draw everything in Swift with AppKit. Step 1: clone my fork, create a branch, and build it without a developer account: xcodebuild -project Stats.xcodeproj -scheme Stats -configuration Release -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build. Back up the installed Stats.app and its preferences before the first install. Step 2: write one shared design file in Kit/module: a theme (background, blue accent, pink, yellow, grey text, with the theme as a setting), a rounded card, a ring gauge, a bar chart, a mirrored upload and download chart, a process list with app icons, and a row of shortcut buttons at the bottom. Every popup uses only these parts. Step 3: rewrite each module's popup with them. CPU: user and system chart, one ring per core, top processes, a GPU card, load average, frequency, uptime. Memory: pressure and usage rings, breakdown, top processes, swap bar. Network: upload and download speeds, Wi-Fi name, VPN status, ping, public and local IP addresses, traffic per process. Disks: one ring per disk, network and removable volumes. Battery: level and health rings, charge history, a power mode switch, energy-hungry apps. Sensors: temperatures and fans. Clock: a month calendar, the events of the selected day, world clocks. Step 4: when the mouse is over a card, open a side panel next to the menu with its history over 1 hour, 24 hours, 7 days and 30 days. Keep the history in small JSON files in Application Support, written every 5 minutes. Step 5: each menu bar item stays clickable on its own and opens its own menu. Step 6: turn Stats' updater off by default, so an official update never overwrites the fork. Step 7: write dev-tools/install.sh: Release build, signature with a self-signed code signing certificate from my login keychain when there is one (macOS then keeps the location and calendar permissions from one build to the next), ad hoc signature otherwise, keep the previous app aside, copy the new one to /Applications, relaunch. Step 8: write a capture mode for yourself: an environment variable that opens every popup below the wallpaper and saves each one as a PNG. Look at the PNGs after every change instead of showing windows on my screen. Work one module at a time, build after each, one commit per module. At the end, list what you could not test (clicks, permissions). No account, no API key, nothing to host.",
+  "alternativesIntro": "The best free iStat Menus alternative is Stats. It is MIT-licensed, written in Swift, installs with brew install stats and puts CPU, GPU, memory, disks, network, battery, sensors, Bluetooth devices and a multi-timezone clock in the menu bar. It has no weather module, and its README lists fan control as not maintained. Its dropdowns are plainer than those of iStat Menus, and that is the one thing a fork fixes: keep Stats' readers and have an agent redraw the popups. Install Stats first and use it for a week. Fork it only if the menus still bother you.",
+  "alternativeNotes": {
+    "stats": "Covers the readings iStat Menus shows except weather, with one menu bar item per module. Fan control is listed as not maintained, and beta versions of macOS are not supported."
+  },
+  "faq": [
+    {
+      "q": "Do I need an Apple developer account to build it?",
+      "a": "No. The prompt builds with code signing turned off, then the install script signs the app on your Mac. With a self-signed certificate in your keychain, macOS keeps the location and calendar permissions between builds; with an ad hoc signature it asks for them again after every install."
+    },
+    {
+      "q": "Will a Stats update overwrite my fork?",
+      "a": "Not if you leave the updater off, which the prompt does by default. Don't reinstall Stats with Homebrew either. To get upstream fixes, merge exelban/stats into your branch and run the install script again."
+    },
+    {
+      "q": "How long does the redesign take?",
+      "a": "Ours took one evening: 8 commits, 25 files and 7,865 added lines, with all eight popups redrawn. Our part was describing the menus, sending screenshots of what we wanted and reviewing the captures the agent took of its own work."
+    },
+    {
+      "q": "Can I copy the look of iStat Menus exactly?",
+      "a": "The prompt asks for the same kind of layout (cards, rings, charts) drawn from scratch in Swift, and forbids copying code, icons or images from another app. Describe what you want in your own words or give your own screenshots as reference."
+    },
+    {
+      "q": "What's the best free iStat Menus alternative?",
+      "a": "Stats, by exelban: MIT licence, Swift, one menu bar item per module, installed with brew install stats. It covers everything in iStat Menus except weather. If its menus are enough for you, stop there and skip the fork."
+    },
+    {
+      "q": "Is the fork lighter than iStat Menus?",
+      "a": "On our Mac, yes: 42 minutes of CPU time in 33 hours for the fork with six modules on, against 22 hours in 16 days for the iStat Menus daemon. Which modules are on and how often they refresh decide most of that number."
+    }
+  ]
+}

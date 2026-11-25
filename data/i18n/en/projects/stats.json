@@ -1,0 +1,17 @@
+{
+  "tagline": "Free macOS menu bar monitor for CPU, GPU, memory, disks, network, battery and sensors, written in Swift.",
+  "description": "Stats is a macOS application that shows system readings in the menu bar. Each module (CPU, GPU, memory, disk, network, battery, sensors, Bluetooth devices, clock) has its own menu bar item and its own dropdown, and each one is turned on separately in the settings. The README gives three ways to install it: a DMG from the GitHub releases, brew install stats, or a script for a Mac reached over SSH, which also enables a Remote module that sends metrics to a System Stats account. It runs on macOS 12 (Monterey) and newer; beta versions of macOS are not supported. The code is Swift, under the MIT licence, so it can be forked and rebuilt with Xcode. The README lists fan control as not maintained and has no weather module. On macOS 26 and later, the app has to be allowed under System Settings, Menu Bar, before its items appear.",
+  "strengths": [
+    "One menu bar item per module, each switched on or off separately",
+    "Covers CPU, GPU, memory, disks, network, battery, sensors, Bluetooth devices and a multi-timezone clock",
+    "Installs with one Homebrew command or a DMG, with no account",
+    "MIT-licensed Swift code that builds with Xcode, so the menus can be redrawn in a fork"
+  ],
+  "limits": [
+    "No weather module",
+    "Fan control is listed in the README as not maintained",
+    "Requires macOS 12 or newer, and beta versions of macOS are not supported",
+    "Desktop widgets show no data until the macOS widgets option is turned on in the settings"
+  ],
+  "bestFor": "A Mac user who wants CPU, memory, network and battery in the menu bar for free and does not need weather."
+}

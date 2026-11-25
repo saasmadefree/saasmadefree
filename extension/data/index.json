@@ -1476,6 +1476,13 @@
     "currency": "USD",
     "url": "/en/tools/involve-me"
   },
+  "bjango.com": {
+    "slug": "istat-menus",
+    "verdict": "yes",
+    "amount": 11.99,
+    "currency": "USD",
+    "url": "/en/tools/istat-menus"
+  },
   "iubenda.com": {
     "slug": "iubenda",
     "verdict": "no",

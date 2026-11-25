@@ -1,0 +1,36 @@
+{
+  "slug": "stats",
+  "name": "Stats",
+  "homepage": "https://mac-stats.com",
+  "repo": "exelban/stats",
+  "license": "MIT",
+  "licenseKind": "open-source",
+  "licenseCheckedOn": "2026-11-25",
+  "licenseSource": "https://github.com/exelban/stats/blob/master/LICENSE",
+  "selfHostable": true,
+  "selfHostableCheckedOn": "2026-11-25",
+  "selfHostableSource": "https://github.com/exelban/stats#installation",
+  "hosted": {
+    "exists": false
+  },
+  "deploy": [
+    "desktop"
+  ],
+  "stack": [
+    "swift"
+  ],
+  "categories": [
+    "productivity-utilities"
+  ],
+  "stats": {
+    "stars": 43633,
+    "lastCommit": "2026-11-24",
+    "createdAt": "2019-05-29",
+    "archived": false,
+    "checkedOn": "2026-11-25"
+  },
+  "markets": [
+    "en",
+    "fr"
+  ]
+}
