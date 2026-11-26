@@ -134,6 +134,11 @@ describe('createCheckoutSession', () => {
     // L'identifiant de réservation fait l'aller-retour : c'est lui qui, dans
     // le webhook, désigne la réservation à honorer.
     expect(body.get('metadata[hold]')).toBe('h:abc123:11111111-2222-3333-4444-555555555555');
+    // Compte Stripe partagé : la page porte le nom et l'icône du site, pas « DUGMEDIA ».
+    expect(body.get('branding_settings[display_name]')).toBe('SaaS Made Free');
+    expect(body.get('branding_settings[icon][type]')).toBe('url');
+    expect(body.get('branding_settings[icon][url]')).toBe('https://saasmadefree.com/icon.png');
+    expect(body.get('branding_settings[button_color]')).toBe('#8c2a1a');
   });
 
   it('refuse de créer une session sans expires_at plutôt que d’en laisser vivre une 24 h', async () => {

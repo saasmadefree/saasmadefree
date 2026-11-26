@@ -102,6 +102,13 @@ export async function createCheckoutSession(
   // réécrire la ligne du slot juste après la création de la session — une
   // écriture de plus, donc une fenêtre de plus où tout peut s'arrêter.
   if (holdId) form.set('metadata[hold]', holdId);
+  // Le compte Stripe est partagé : sans ce réglage, la page de paiement dit
+  // « Payer DUGMEDIA » avec un logo générique, et le sponsor ne reconnaît plus
+  // le site au moment de payer. L'icône est celle du site d'où part le sponsor.
+  form.set('branding_settings[display_name]', 'SaaS Made Free');
+  form.set('branding_settings[icon][type]', 'url');
+  form.set('branding_settings[icon][url]', `${new URL(successUrl).origin}/icon.png`);
+  form.set('branding_settings[button_color]', '#8c2a1a');
   form.set('line_items[0][quantity]', '1');
   form.set('line_items[0][price_data][currency]', 'usd');
   form.set('line_items[0][price_data][unit_amount]', String(amountCents));
