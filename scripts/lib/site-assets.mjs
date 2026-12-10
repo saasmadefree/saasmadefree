@@ -31,6 +31,7 @@ export const ASSET_FILES = Object.freeze({
   'site.css': SITE_CSS,
   'site.js': read('site.js'),
   'stats.js': read('stats.js'),
+  'tokens.js': read('tokens.js'),
   'beacon.js': renderBeaconScript(),
   'chart.umd.js': vendor('chart.js/dist/chart.umd.js'),
 });

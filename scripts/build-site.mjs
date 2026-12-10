@@ -29,6 +29,7 @@ import {
   renderComparePage, buildComparePages, compareLinksFor, compareDateModified, compareCategory,
 } from './lib/site-page-compare.mjs';
 import { renderStatsPage } from './lib/site-page-stats.mjs';
+import { renderTokensPage } from './lib/site-page-tokens.mjs';
 import { renderRootPage } from './lib/site-page-root.mjs';
 import { render404Page } from './lib/site-page-404.mjs';
 import { sponsorContext, renderSponsorSlots, selectSponsors } from './lib/site-sponsors.mjs';
@@ -364,6 +365,21 @@ async function main() {
       })
     );
     sitemapPages.push(sitemapEntry('pages', statsPath));
+
+    // Classement des jetons — coquille build-time, lignes vivantes côté client.
+    // Seules les langues qui portent le bloc `site.tokens` ont la page.
+    if (langUi.site.tokens) {
+      const tokensPath = `${homePath}tokens/`;
+      const tokensAlt = languageVersions(langs.filter((l) => ui.get(l)?.site?.tokens), (l) => `/${l}/tokens/`);
+      await writePage(
+        tokensPath,
+        renderTokensPage({
+          lang, path: tokensPath, ui: langUi, collectionLinks, alternates: tokensAlt,
+          xDefaultPath: xDefaultOf(tokensAlt), homePath,
+        })
+      );
+      sitemapPages.push(sitemapEntry('pages', tokensPath));
+    }
 
     // Pages de liste (catégories, collections, hub) et leur porte D7.
     const listPages = [];

@@ -440,6 +440,42 @@
       "waitUnknown": "a few minutes",
       "invalidEmail": "That email address doesn't look right. Check it and try again.",
       "tryAgain": "Something went wrong. Please try again."
+    },
+    "tokens": {
+      "title": "Who burns the most tokens",
+      "metaDescription": "The leaderboard of people who made their coding agent burn the most tokens this year, counted by the open-source My year with Claude skill.",
+      "tagline": "Counted on your own machine by the My year with Claude skill. Published only after you sign in with X.",
+      "players": "On the board",
+      "playersCaption": "one line per X account",
+      "total": "Tokens burned",
+      "totalCaption": "all players together",
+      "colWho": "Who",
+      "colTokens": "Tokens",
+      "colCost": "At API prices",
+      "colAgent": "Agent",
+      "loading": "Loading…",
+      "empty": "Nobody yet. Run the skill and take first place.",
+      "you": "you",
+      "months": "months",
+      "agents": {
+        "claude-code": "Claude Code",
+        "codex": "Codex",
+        "gemini-cli": "Gemini CLI",
+        "opencode": "OpenCode",
+        "mixed": "Several"
+      },
+      "error": "The leaderboard is unreachable right now. Try again in a minute.",
+      "expired": "That link expired (30 minutes). Run the last step of the skill again to get a new one.",
+      "cancelled": "You cancelled the X sign-in. Nothing was published.",
+      "xError": "X did not answer. Nothing was published: try again in a minute.",
+      "removed": "Your line is gone.",
+      "joinTitle": "Get on the board",
+      "joinBody": "Install the My year with Claude skill in Claude Code and ask for your recap. At the end, it offers to send your token count here. You sign in with X, and your line appears.",
+      "joinLink": "The skill on GitHub (free, open source)",
+      "notesTitle": "How it works",
+      "noteCount": "The count comes from your Claude Code, Codex, Gemini CLI and OpenCode logs, read on your machine by a public script. Only the total tokens, the cost at API prices, the number of months counted and the main agent are sent. Spotted a counting bug? Pull requests are welcome on the skill's repository.",
+      "noteX": "Signing in with X keeps one line per person. We keep your X id, handle and display name. No email, no photo, no access token.",
+      "removeLink": "Remove my line (sign in with X)"
     }
   },
   "categoriesIndex": {

@@ -5,6 +5,8 @@ export const SITE_ORIGIN = 'https://saasmadefree.com';
 export const VOTE_ENDPOINT = 'https://votes.saasmadefree.com/api/v1/vote';
 export const VOTES_FEED_URL = 'https://votes.saasmadefree.com/feed/v1/votes.json';
 export const STATS_API_URL = 'https://votes.saasmadefree.com/api/v1/stats';
+export const TOKENS_API_URL = 'https://votes.saasmadefree.com/api/v1/tokens/board';
+export const TOKENS_REMOVE_URL = 'https://votes.saasmadefree.com/api/v1/tokens/login?remove=1';
 export const SPONSOR_SLOTS_API_URL = 'https://votes.saasmadefree.com/api/v1/sponsors/slots';
 // Ouverture d'une session de paiement. Contrairement aux trois URLs ci-dessus,
 // celle-ci n'est JAMAIS appelée au build : le montant se recalcule côté Worker

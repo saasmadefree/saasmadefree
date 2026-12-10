@@ -440,6 +440,42 @@
       "waitUnknown": "quelques minutes",
       "invalidEmail": "Cette adresse email ne semble pas valide. Vérifie-la et réessaie.",
       "tryAgain": "Une erreur est survenue. Réessaie."
+    },
+    "tokens": {
+      "title": "Qui brûle le plus de jetons",
+      "metaDescription": "Le classement des personnes qui ont fait brûler le plus de jetons à leur agent de code cette année, comptés par le skill open source My year with Claude.",
+      "tagline": "Compté sur ta machine par le skill Mon année avec Claude. Publié seulement après ta connexion avec X.",
+      "players": "Au classement",
+      "playersCaption": "une ligne par compte X",
+      "total": "Jetons brûlés",
+      "totalCaption": "tous les joueurs ensemble",
+      "colWho": "Qui",
+      "colTokens": "Jetons",
+      "colCost": "Au tarif de l'API",
+      "colAgent": "Agent",
+      "loading": "Chargement…",
+      "empty": "Personne pour l'instant. Lance le skill et prends la première place.",
+      "you": "toi",
+      "months": "mois",
+      "agents": {
+        "claude-code": "Claude Code",
+        "codex": "Codex",
+        "gemini-cli": "Gemini CLI",
+        "opencode": "OpenCode",
+        "mixed": "Plusieurs"
+      },
+      "error": "Le classement ne répond pas pour l'instant. Réessaie dans une minute.",
+      "expired": "Ce lien a expiré (30 minutes). Relance la dernière étape du skill pour en avoir un nouveau.",
+      "cancelled": "Tu as annulé la connexion X. Rien n'a été publié.",
+      "xError": "X n'a pas répondu. Rien n'a été publié : réessaie dans une minute.",
+      "removed": "Ta ligne est retirée.",
+      "joinTitle": "Entrer au classement",
+      "joinBody": "Installe le skill Mon année avec Claude dans Claude Code et demande ton bilan. À la fin, il te propose d'envoyer ton total de jetons ici. Tu te connectes avec X, et ta ligne apparaît.",
+      "joinLink": "Le skill sur GitHub (gratuit, open source)",
+      "notesTitle": "Comment ça marche",
+      "noteCount": "Le compte vient de tes journaux Claude Code, Codex, Gemini CLI et OpenCode, lus sur ta machine par un script public. Seuls partent le total de jetons, le coût au tarif de l'API, le nombre de mois comptés et l'agent principal. Tu vois une erreur de calcul ? Les pull requests sont les bienvenues sur le dépôt du skill.",
+      "noteX": "La connexion X garde une ligne par personne. On garde ton identifiant X, ton pseudo et ton nom affiché. Ni e-mail, ni photo, ni jeton d'accès.",
+      "removeLink": "Retirer ma ligne (connexion X)"
     }
   },
   "categoriesIndex": {

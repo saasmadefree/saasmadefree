@@ -9,6 +9,7 @@ import {
   assignPaidSlot, recordOrder, expireSlots,
 } from './sponsors.mjs';
 import { createCheckoutSession, verifyStripeSignature, customFieldValue } from './stripe.mjs';
+import { handleClaim, handleLogin, handleCallback, readBoard } from './tokens.mjs';
 
 const RATE_LIMIT_PER_MINUTE = 30;
 const RATE_RETENTION_MINUTES = 2;
@@ -387,6 +388,21 @@ async function handle(request, env) {
   }
   if (url.pathname === '/api/v1/sponsors/checkout') return handleSponsorCheckout(request, env);
   if (url.pathname === '/api/v1/sponsors/webhook') return handleSponsorWebhook(request, env);
+
+  // Classement des jetons (tokens.mjs). Mêmes égalités strictes de chemin.
+  if (url.pathname === '/api/v1/tokens/board') {
+    if (request.method !== 'GET') return json({ error: 'method_not_allowed' }, 405, env);
+    return json(await readBoard(env), 200, env, 'public, max-age=60');
+  }
+  if (url.pathname === '/api/v1/tokens/claim') {
+    const now = new Date();
+    const ipHash = await hashIp(request.headers.get('cf-connecting-ip') ?? '0.0.0.0', env.VOTE_SALT, dayKey(now));
+    // Seau dédié ('t:') : un script qui boucle ne vide pas le quota de vote.
+    if (await overRateLimit(env, 't:' + ipHash, now)) return json({ error: 'rate_limited' }, 429, env);
+    return handleClaim(request, env, json);
+  }
+  if (url.pathname === '/api/v1/tokens/login') return handleLogin(request, env, json);
+  if (url.pathname === '/api/v1/tokens/callback') return handleCallback(request, env, json);
 
   if (url.pathname !== '/api/v1/vote') return json({ error: 'not_found' }, 404, env);
   if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405, env);

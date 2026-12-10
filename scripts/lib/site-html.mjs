@@ -254,7 +254,7 @@ ${main}
       <footer class="site-footer">${promise}
         <p class="foot-links">
           <a href="${GITHUB_REPO_URL}">${escapeHtml(ui.site.footer.source)}</a>
-          <a href="/${lang}/stats/">${escapeHtml(ui.site.footer.stats)}</a>${meshLinks}
+          <a href="/${lang}/stats/">${escapeHtml(ui.site.footer.stats)}</a>${ui.site.tokens ? ` · <a href="/${lang}/tokens/">${escapeHtml(ui.site.tokens.title)}</a>` : ''}${meshLinks}
           <a href="/privacy">${escapeHtml(ui.site.footer.privacy)}</a>
           <a href="mailto:privacy@saasmadefree.com">privacy@saasmadefree.com</a>
           <a class="credit" href="https://github.com/canivibecodeit/canivibecodeit" rel="noopener">${escapeHtml(ui.site.footer.credit ?? "")}</a>
