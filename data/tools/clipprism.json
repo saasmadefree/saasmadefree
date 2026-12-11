@@ -1,0 +1,50 @@
+{
+  "slug": "clipprism",
+  "name": "ClipPrism",
+  "domains": [
+    "clipprism.com"
+  ],
+  "category": "audio-video",
+  "subcategory": "podcast/video clip finding",
+  "pricing": {
+    "amount": 7.99,
+    "currency": "USD",
+    "plan": "Lite",
+    "basis": "flat-monthly",
+    "source": "https://www.clipprism.com/pricing",
+    "checkedOn": "2026-12-11",
+    "confidence": "high",
+    "notes": "Free tier (30 min/month, 720p, watermark) and a one-time 30-minute trial; Standard is US$14.99/month, annual billing gives 2 months free."
+  },
+  "verdict": "kinda",
+  "verdictConfidence": "medium",
+  "moatType": "media pipeline/transcript workbench",
+  "diyTimeEstimate": "weekend",
+  "requirements": [
+    "none"
+  ],
+  "alternatives": [
+    {
+      "project": "whisper",
+      "fit": "partial"
+    },
+    {
+      "project": "whisperx",
+      "fit": "partial"
+    },
+    {
+      "project": "ffmpeg",
+      "fit": "partial"
+    }
+  ],
+  "relatedSlugs": [
+    "descript",
+    "capcut",
+    "riverside"
+  ],
+  "markets": [
+    "en"
+  ],
+  "pagePriority": 4,
+  "verifiedOneShot": false
+}
