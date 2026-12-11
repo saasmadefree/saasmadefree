@@ -1,0 +1,34 @@
+{
+  "tagline": "Finds short podcast and video clips backed by transcript evidence, then exports captioned vertical clips and waveform audiograms.",
+  "verdictSummary": "The part people pay for is not transcription, it is choosing which moments to cut. Transcribe locally with Whisper, score sentences with a model or a cruder heuristic, and a weekend build gives you a list of candidate moments with timestamps you can jump to. What does not come with it is the workbench around the shortlist: burned-in captions with per-word timing, a 9:16 reframe, audiogram rendering, brand styles reused across episodes, and a render pipeline that does not fall over on a 90-minute upload.",
+  "coreLoopDIY": "Transcribe a dropped-in MP3, MP4 or WAV with word-level timestamps, score windows of the transcript for self-contained, quotable moments, and show a ranked shortlist where each card carries its timestamp and the sentences it was chosen from. Picking a card builds an ffmpeg command that cuts the span with a small buffer, crops and pads it to 9:16, and burns the word-timed captions on top.",
+  "whatYouLose": [
+    "a studio where captions, framing and audio are fixed on one screen before export",
+    "audiogram rendering: cover art over an animated waveform for audio-only shows",
+    "reusable brand styles for captions, overlays and bookends across episodes",
+    "batch review of many clips from several recordings, exported together as a zip",
+    "timeline handoff to Premiere, Resolve or Final Cut",
+    "a hosted pipeline that swallows long recordings without local setup"
+  ],
+  "whyPeopleStillPay": "A shortlist of moments is easy to generate and tedious to finish. The subscription buys the finishing half: caption typography, vertical reframing, audiograms, brand consistency across a weekly show, and rendering that runs somewhere other than your laptop.",
+  "notes": "Honest boundary case: the recommendation engine is the headline, the export workbench is what keeps people subscribed. A DIY build reaches the shortlist in a day or two and then spends the rest of the weekend on captions and framing.",
+  "prompt": "Build a transcript-first clip finder. Accept a dropped-in MP4, MP3 or WAV, transcribe it locally with word-level timestamps (whisper.cpp is enough), and keep the transcript in a local SQLite file next to the media so a project can be reopened without re-transcribing.\n\nScore candidate moments: take rolling windows of a few sentences, ask a model for a usefulness score plus a one-line reason, and fall back to a keyword and question-mark heuristic when no key is configured. Show the result as a ranked list of cards, each with its timecode, the exact sentences it was chosen from, and a play button that previews only that span.\n\nWhen a card is accepted, generate an ffmpeg command that cuts the span with a 0.2 second pad on both ends, crops and pads the frame to 9:16, and burns the word-timed captions in with a readable font and outline. Queue exports so several clips from one recording render in one go, and write each finished MP4 next to the source.\n\nDo not build brand style presets, audiograms, overlays or editor timeline export: a captioned vertical MP4 that can be checked before it renders is the complete scope for a personal tool.",
+  "faq": [
+    {
+      "q": "Do I need an API key for this?",
+      "a": "No. Transcription runs locally with whisper.cpp, and the scoring falls back to a heuristic when no key is set. A model key only makes the shortlist better at judging whether a moment stands on its own."
+    },
+    {
+      "q": "How close is the output to what ClipPrism exports?",
+      "a": "The clip itself is close: a vertical MP4 with burned-in captions cut at the same timestamps. What you give up is the studio around it — no editable caption styling beyond one preset, no audiogram, no batch review screen."
+    },
+    {
+      "q": "What if my show is audio only?",
+      "a": "You get a captioned vertical video with a still frame, not an audiogram. Waveform rendering over cover art is the one feature that is genuinely annoying to rebuild, and it is listed in what you lose."
+    },
+    {
+      "q": "Does it handle a 90-minute podcast?",
+      "a": "Yes, but slowly: a local Whisper pass on a 90-minute file takes a while on a laptop, and the first run downloads the model. The second run over the same recording is quick because the transcript is cached."
+    }
+  ]
+}
