@@ -1,8 +1,8 @@
 {
   "slug": "shlink",
   "name": "Shlink",
-  "homepage": "https://github.com/shlinkio/shlink",
-  "repo": "shlinkio/shlink",
+  "homepage": "https://github.com/getshlink/shlink",
+  "repo": "getshlink/shlink",
   "license": "MIT",
   "selfHostable": true,
   "hosted": {
@@ -14,11 +14,11 @@
     "analytics"
   ],
   "stats": {
-    "stars": 5345,
-    "lastCommit": "2026-10-16",
+    "stars": 5490,
+    "lastCommit": "2026-12-20",
     "createdAt": "2016-04-08",
     "archived": false,
-    "checkedOn": "2026-10-18"
+    "checkedOn": "2026-12-21"
   },
   "markets": [
     "en"
